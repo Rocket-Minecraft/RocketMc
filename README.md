@@ -11,8 +11,6 @@
 RocketMC runs Minecraft Java and Bedrock players on a single multi-threaded server, aiming to behave like the
 vanilla game while staying fast, configurable and easy to extend with WebAssembly plugins.
 
-![Chunk loading](./assets/rocketmc-chunk-loading.webp)
-
 > [!NOTE]
 > **Version 0.9.0 (beta).** RocketMC is close to complete but not finished, so it is not 1.0.0 yet. Java Edition is nearly
 > there; Bedrock Edition works but is still catching up. Expect rough edges.
