@@ -1,0 +1,19 @@
+[package]
+name = "rocketmc-plugin-api"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+
+[dependencies]
+wit-bindgen = { workspace = true, features = ["async"] }
+tracing = { workspace = true }
+postcard = { workspace = true }
+tracing-serde-structured = { workspace = true }
+serde_json = { workspace = true }
+toml = { workspace = true }
+
+[package.metadata.component]
+target = { path = "../rocketmc-plugin-wit" }
+
+[lints]
+workspace = true

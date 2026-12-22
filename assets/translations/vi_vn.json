@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "Giúp bất cứ ai có thể host một server Minecraft nhanh và mượt.\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %1$s, Giao thức %2$s)\n",
+    "commands.rocketmc.github": "[Repositorys GitHub]",
+    "commands.rocketmc.website": "[Trang web]",
+    "commands.rocketmc.version.hover": "Click để sao chép phiên bản",
+    "commands.rocketmc.description.hover": "Click để sao chép mô tả",
+    "commands.rocketmc.minecraft_version.hover": "Click để sao chép phiên bản Minecraft",
+    "commands.rocketmc.github.hover": "Click để mở repository.",
+    "commands.rocketmc.website.hover": "Click để mở trang web."
+}

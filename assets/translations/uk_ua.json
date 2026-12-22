@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "Допомагаємо кожному запускати швидкі \nта ефективні сервери в Minecraft.\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %s, Протокол %s)\n",
+    "commands.rocketmc.github": "[Github репозиторій]",
+    "commands.rocketmc.website": "[Сайт]",
+    "commands.rocketmc.version.hover": "Натисніть щоб скопіювати версію",
+    "commands.rocketmc.description.hover": "Натисніть щоб скопіювати опис",
+    "commands.rocketmc.minecraft_version.hover": "Натисніть щоб скопіювати версію Minecraft",
+    "commands.rocketmc.github.hover": "Натисніть щоб відкрити репозиторій.",
+    "commands.rocketmc.website.hover": "Натисніть щоб відкрити сайт."
+}

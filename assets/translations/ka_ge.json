@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "ვაძლევთ ყველას შესაძლებლობას შექმნან სწრაფი \nდა ქმედითი  Minecraft სერვერები.\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %s, პროტოკოლი %s)\n",
+    "commands.rocketmc.github": "[Github სათავსი]",
+    "commands.rocketmc.website": "[ვებსაიტი]",
+    "commands.rocketmc.version.hover": "დააჭირე, რომ დააკოპირო ვერსია",
+    "commands.rocketmc.description.hover": "დააჭირე, რომ დააკოპირო აღწერილობა",
+    "commands.rocketmc.minecraft_version.hover": "დააჭირე, რომ დააკოპირო Minecraft ვერსია",
+    "commands.rocketmc.github.hover": "დააჭირე, რომ გახსნა სათავსი.",
+    "commands.rocketmc.website.hover": "დააჭირე, რომ გახსნა ვებსაიტი."
+}

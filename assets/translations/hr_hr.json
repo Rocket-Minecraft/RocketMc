@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "Omogućuje svima pokretanje brzih \ni učinkovitih Minecraft servera.\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %s, Protokol %s)\n",
+    "commands.rocketmc.github": "[GitHub Repozitorij]",
+    "commands.rocketmc.website": "[Web-stranica]",
+    "commands.rocketmc.version.hover": "Klikni za kopiranje verzije",
+    "commands.rocketmc.description.hover": "Klikni za kopiranje opisa",
+    "commands.rocketmc.minecraft_version.hover": "Klikni za kopiranje Minecraft verzije",
+    "commands.rocketmc.github.hover": "Klikni za otvaranje repozitorija.",
+    "commands.rocketmc.website.hover": "Klikni za otvaranje stranice."
+}

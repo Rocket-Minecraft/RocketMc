@@ -1,0 +1,34 @@
+[package]
+name = "rocketmc-wasm-host-v0_2"
+version.workspace = true
+description = "RocketMC WebAssembly plugin host for API v0.2."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+rocketmc-core.workspace = true
+rocketmc-wasm-host-common.workspace = true
+rocketmc-config.workspace = true
+rocketmc-data = { workspace = true, features = ["default"] }
+rocketmc-inventory.workspace = true
+rocketmc-macros.workspace = true
+rocketmc-nbt.workspace = true
+rocketmc-protocol = { workspace = true, features = ["default"] }
+rocketmc-util.workspace = true
+rocketmc-world.workspace = true
+bytes.workspace = true
+rand.workspace = true
+serde_json.workspace = true
+sysinfo.workspace = true
+time = { workspace = true, features = ["parsing", "macros", "local-offset"] }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing.workspace = true
+uuid.workspace = true
+wasmtime = { workspace = true }
+
+[lints]
+workspace = true

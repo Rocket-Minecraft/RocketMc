@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "Împuternicind tuturor posibilitatea de a găzdui servere de\nMinecraft rapide și eficiente.\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %s, Protocol %s)\n",
+    "commands.rocketmc.github": "[Repozitoriu Github]",
+    "commands.rocketmc.website": "[Website]",
+    "commands.rocketmc.version.hover": "Click pentru a copia versiunea",
+    "commands.rocketmc.description.hover": "Click pentru a copia descrierea",
+    "commands.rocketmc.minecraft_version.hover": "Click pentru a copia versiunea Minecraft",
+    "commands.rocketmc.github.hover": "Click pentru a deschide repozitoriul.",
+    "commands.rocketmc.website.hover": "Click pentru a deschide website-ul."
+}

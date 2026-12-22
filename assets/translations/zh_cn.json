@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "让每个人都能搭建快速且高效的 Minecraft 服务器。\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %s，协议 %s)\n",
+    "commands.rocketmc.github": "[GitHub 仓库]",
+    "commands.rocketmc.website": "[官方网站]",
+    "commands.rocketmc.version.hover": "点击复制版本号",
+    "commands.rocketmc.description.hover": "点击复制描述",
+    "commands.rocketmc.minecraft_version.hover": "点击复制 Minecraft 版本",
+    "commands.rocketmc.github.hover": "点击打开仓库。",
+    "commands.rocketmc.website.hover": "点击打开网站。"
+}

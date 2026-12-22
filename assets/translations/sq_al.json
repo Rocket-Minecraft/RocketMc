@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "Duke i fuqizuar të gjithë të hostojnë serverë Minecraft \ntë shpejtë dhe efikas.\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %1$s, Protokolli %2$s)\n",
+    "commands.rocketmc.github": "[Depoja në GitHub]",
+    "commands.rocketmc.website": "[Faqja e internetit]",
+    "commands.rocketmc.version.hover": "Kliko për të kopjuar versionin",
+    "commands.rocketmc.description.hover": "Kliko për të kopjuar përshkrimin",
+    "commands.rocketmc.minecraft_version.hover": "Kliko për të kopjuar versionin e Minecraft",
+    "commands.rocketmc.github.hover": "Kliko për të hapur depon.",
+    "commands.rocketmc.website.hover": "Kliko për të hapur faqen e internetit."
+}

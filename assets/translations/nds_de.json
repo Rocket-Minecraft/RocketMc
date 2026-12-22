@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "Mookt dat jedermann mööglich, flinke Minecraft Server to kriegen.",
+    "commands.rocketmc.minecraft_version": "(Minecraft %1$s, Protokoll %2$s)\n",
+    "commands.rocketmc.github": "[GitHub-Repository]",
+    "commands.rocketmc.website": "[Websiet]",
+    "commands.rocketmc.version.hover": "Drück hier, üm de Version to koperen.",
+    "commands.rocketmc.description.hover": "Drück hier, üm de Version to koperen.",
+    "commands.rocketmc.minecraft_version.hover": "Drück hier, üm de Minecraft-Version to koperen.",
+    "commands.rocketmc.github.hover": "Drück hier, üm de GitHub-Repository to opdoon.",
+    "commands.rocketmc.website.hover": "Drück hier, üm de Websiet to opdoon."
+}

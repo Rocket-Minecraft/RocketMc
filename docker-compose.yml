@@ -1,0 +1,37 @@
+services:
+  rocketmc:
+    # Make sure to change the tag to the rocketmc version you want to use.
+    # https://github.com/RocketMc/RocketMc/pkgs/container/rocketmc/versions?filters%5Bversion_type%5D=tagged
+    #image: ghcr.io/rocketmc-mc/rocketmc:master
+    build: .
+    ports:
+      - "25565:25565"
+      - "19132:19132"
+      - "19132:19132/udp"
+    volumes:
+      # RocketMc runs as UID/GID 2613. On Linux hosts, make sure the data
+      # directory has the correct ownership before starting the server:
+      #   mkdir -p ./data
+      #   sudo chown -R 2613:2613 ./data
+      - ./data:/rocketmc
+      # As an alternative, Docker can manage the storage volume. Existing
+      # installations must migrate ./data before switching to avoid creating
+      # a new, empty world:
+      # - rocketmc-data:/rocketmc
+      # Use the following mounts if you want to make your configs immutable.
+      # - ./rocketmc.toml:/rocketmc/rocketmc.toml:ro
+      # - ./config:/rocketmc/config:ro
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    cap_drop:
+      - ALL
+    read_only: true
+
+# Uncomment this section when using the rocketmc-data volume above.
+# volumes:
+#   rocketmc-data:

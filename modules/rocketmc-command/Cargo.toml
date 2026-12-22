@@ -1,0 +1,21 @@
+[package]
+name = "rocketmc-command"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+rocketmc-util.workspace = true
+rocketmc-protocol = { workspace = true, features = ["default"] }
+rocketmc-data = { workspace = true, features = ["default"] }
+rocketmc-nbt.workspace = true
+rocketmc-codecs.workspace = true
+
+uuid.workspace = true
+rustc-hash.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,37 @@
+[package]
+name = "rocketmc"
+version.workspace = true
+description = "Empowering everyone to host fast and efficient Minecraft servers."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[package.metadata.tauri-winres]
+# FileDescription is handled as the Program name by Windows!
+FileDescription = "RocketMC"
+OriginalFilename = "rocketmc.exe"
+LegalCopyright = "Copyright © 2026 Aleksander Medvedev"
+
+[dependencies]
+rocketmc-core.workspace = true
+rocketmc-wasm-host.workspace = true
+rocketmc-config.workspace = true
+rocketmc-data = { workspace = true, features = ["default"] }
+rocketmc-util.workspace = true
+rocketmc-world.workspace = true
+
+rayon.workspace = true
+rustls.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "signal"] }
+tracing.workspace = true
+console-subscriber = { workspace = true, optional = true }
+
+[features]
+# `rocketmc-plugin-api` targets the v0.2 API, so v0.2 plugin loading is on by default.
+default = ["plugin-v0_2"]
+console-subscriber = ["dep:console-subscriber"]
+# Load plugins built against the v0.2 API.
+plugin-v0_2 = ["rocketmc-wasm-host/v0_2"]
+
+[lints]
+workspace = true

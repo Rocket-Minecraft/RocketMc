@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "Herkesin hızlı ve verimli Minecraft sunucuları kurmasını sağlar.\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %s, Protokol %s)\n",
+    "commands.rocketmc.github": "[Github Deposu]",
+    "commands.rocketmc.website": "[Web Sitesi]",
+    "commands.rocketmc.version.hover": "Sürümü kopyalamak için tıkla",
+    "commands.rocketmc.description.hover": "Açıklamayı kopyalamak için tıkla",
+    "commands.rocketmc.minecraft_version.hover": "Minecraft sürümünü kopyalamak için tıkla",
+    "commands.rocketmc.github.hover": "Depoyu açmak için tıkla.",
+    "commands.rocketmc.website.hover": "Web sitesini açmak için tıkla."
+}

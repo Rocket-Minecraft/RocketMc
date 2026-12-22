@@ -1,0 +1,37 @@
+[package]
+name = "rocketmc-wasm-host-common"
+version.workspace = true
+description = "Shared plumbing of the RocketMC WebAssembly plugin host."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[lib]
+doctest = false
+
+[dependencies]
+rocketmc-core.workspace = true
+rocketmc-auth.workspace = true
+rocketmc-data = { workspace = true, features = ["default"] }
+rocketmc-inventory.workspace = true
+rocketmc-plugin-runtime.workspace = true
+rocketmc-util.workspace = true
+rocketmc-world.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+hyper = { workspace = true }
+postcard = { workspace = true }
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["macros", "rt-multi-thread", "sync", "time"] }
+tracing.workspace = true
+tracing-serde-structured = { workspace = true }
+wasm-encoder.workspace = true
+wasmparser.workspace = true
+wasmtime = { workspace = true }
+wasmtime-wasi = { workspace = true }
+wasmtime-wasi-http = { workspace = true }
+
+[lints]
+workspace = true

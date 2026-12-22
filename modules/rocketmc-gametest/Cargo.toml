@@ -1,0 +1,24 @@
+[package]
+name = "rocketmc-gametest"
+version.workspace = true
+description = "Minecraft GameTest framework for RocketMc."
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+rocketmc-data = { workspace = true, features = ["block"] }
+rocketmc-macros.workspace = true
+rocketmc-nbt.workspace = true
+rocketmc-util.workspace = true
+rocketmc-world.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt", "macros"] }
+
+[lints]
+workspace = true

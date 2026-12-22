@@ -1,0 +1,132 @@
+use rocketmc_data::game_rules::{GameRule, GameRuleRegistry, GameRuleValue};
+use rocketmc_util::PermissionLvl;
+use rocketmc_util::permission::{Permission, PermissionDefault, PermissionRegistry};
+use rocketmc_util::text::TextComponent;
+
+use crate::command::argument_builder::{ArgumentBuilder, argument, command, literal};
+use crate::command::argument_types::core::bool::BoolArgumentType;
+use crate::command::argument_types::core::integer::IntegerArgumentType;
+use crate::command::context::command_context::CommandContext;
+use crate::command::node::dispatcher::CommandDispatcher;
+use crate::command::node::{CommandExecutor, CommandExecutorResult};
+use crate::plugin::api::events::server::game_rule_change::GameRuleChangeSource;
+
+const DESCRIPTION: &str = "Sets or queries a game rule value.";
+const PERMISSION: &str = "minecraft:command.gamerule";
+
+struct QueryExecutor(GameRule);
+
+impl CommandExecutor for QueryExecutor {
+    fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let key = TextComponent::text(self.0.to_string());
+        let level_info = context.server().level_info.load();
+        let game_rule = level_info.game_rules.get(&self.0);
+        let game_rule_i32_value = match game_rule {
+            GameRuleValue::Int(value) => (*value).clamp(i32::MIN as i64, i32::MAX as i64) as i32,
+            GameRuleValue::Bool(value) => *value as i32,
+        };
+        let value = TextComponent::text(game_rule.to_string());
+        drop(level_info);
+
+        context.source.send_feedback(
+            TextComponent::translate_cross(
+                "commands.gamerule.query",
+                "commands.gamerule.query",
+                [key, value],
+            ),
+            false,
+        );
+
+        Ok(game_rule_i32_value)
+    }
+}
+
+struct SetIntExecutor(GameRule);
+
+impl CommandExecutor for SetIntExecutor {
+    fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let key = TextComponent::text(self.0.to_string());
+        let arg_value = IntegerArgumentType::get(context, "value")? as i64;
+
+        // A cancelled change leaves the rule alone and sends no feedback.
+        if !context.server().set_game_rule(
+            &self.0,
+            GameRuleValue::Int(arg_value),
+            GameRuleChangeSource::Command,
+        ) {
+            return Ok(0);
+        }
+
+        let value_component = TextComponent::text(arg_value.to_string());
+        context.source.send_feedback(
+            TextComponent::translate_cross(
+                "commands.gamerule.set",
+                "commands.gamerule.set",
+                [key, value_component],
+            ),
+            true,
+        );
+
+        Ok(arg_value.clamp(i32::MIN as i64, i32::MAX as i64) as i32)
+    }
+}
+
+struct SetBoolExecutor(GameRule);
+
+impl CommandExecutor for SetBoolExecutor {
+    fn execute(&self, context: &CommandContext) -> CommandExecutorResult {
+        let key = TextComponent::text(self.0.to_string());
+        let arg_value = BoolArgumentType::get(context, "value")?;
+
+        // A cancelled change leaves the rule alone and sends no feedback.
+        if !context.server().set_game_rule(
+            &self.0,
+            GameRuleValue::Bool(arg_value),
+            GameRuleChangeSource::Command,
+        ) {
+            return Ok(0);
+        }
+
+        let value_component = TextComponent::text(arg_value.to_string());
+        context.source.send_feedback(
+            TextComponent::translate_cross(
+                "commands.gamerule.set",
+                "commands.gamerule.set",
+                [key, value_component],
+            ),
+            true,
+        );
+
+        Ok(arg_value as i32)
+    }
+}
+
+pub fn register(dispatcher: &mut CommandDispatcher, registry: &PermissionRegistry) {
+    registry.register_permission_or_panic(Permission::new(
+        PERMISSION,
+        DESCRIPTION,
+        PermissionDefault::Op(PermissionLvl::Two),
+    ));
+
+    let mut cmd = command("gamerule", DESCRIPTION).requires(PERMISSION);
+    let rule_registry = GameRuleRegistry::default();
+
+    // Vanilla takes each rule by its name and by its namespaced id.
+    for rule in GameRule::all() {
+        for name in [rule.to_string(), format!("minecraft:{rule}")] {
+            let rule_literal = literal(name).executes(QueryExecutor(rule.clone()));
+            let branch = match rule_registry.get(rule) {
+                GameRuleValue::Int(_) => rule_literal.then(
+                    argument("value", IntegerArgumentType::any())
+                        .executes(SetIntExecutor(rule.clone())),
+                ),
+                GameRuleValue::Bool(_) => rule_literal.then(
+                    argument("value", BoolArgumentType).executes(SetBoolExecutor(rule.clone())),
+                ),
+            };
+            cmd = cmd.then(branch);
+        }
+    }
+
+    dispatcher.register(cmd);
+}

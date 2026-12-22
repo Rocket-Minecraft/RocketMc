@@ -1,0 +1,12 @@
+{
+    "commands.rocketmc.version": "RocketMC %s\n",
+    "commands.rocketmc.description": "Geeft iedereen de kracht om snelle \nen efficiënte Minecraft-servers te hosten.\n",
+    "commands.rocketmc.minecraft_version": "(Minecraft %1$s, Protocol %2$s)\n",
+    "commands.rocketmc.github": "[GitHub-repository]",
+    "commands.rocketmc.website": "[Website]",
+    "commands.rocketmc.version.hover": "Klik om de versie te kopiëren",
+    "commands.rocketmc.description.hover": "Klik om de beschrijving te kopiëren",
+    "commands.rocketmc.minecraft_version.hover": "Klik om de Minecraft-versie te kopiëren",
+    "commands.rocketmc.github.hover": "Klik om de repository te openen.",
+    "commands.rocketmc.website.hover": "Klik om de website te openen."
+}

@@ -1,0 +1,9 @@
+/target
+# runtime files created when the server is started in the repository root
+/rocketmc.toml
+/config/
+/data/
+/logs/
+/crash-reports/
+/plugins/
+/world/
